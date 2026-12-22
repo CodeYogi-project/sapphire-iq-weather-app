@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SearchBox from "./components/SearchBox";
+import InfoBox from "./components/InfoBox";
 
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
@@ -45,15 +46,7 @@ function WeatherApp() {
 
             {error && <p style={{ color: "red" }}>{error}</p>}
 
-            {weather && (
-                <div>
-                    <h2>{weather.name}</h2>
-                    <p>Temperature: {weather.main.temp} °C</p>
-                    <p>Humidity: {weather.main.humidity}%</p>
-                    <p>Condition: {weather.weather[0].description}</p>
-                    <p>Wind Speed: {(weather.wind.speed * 3.6).toFixed(1)} km/h</p>
-                </div>
-            )}
+            {weather && <InfoBox weather={weather} />}
         </div>
     );
 }
