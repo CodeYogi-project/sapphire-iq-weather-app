@@ -7,7 +7,7 @@ function InfoBox({ weather }) {
         <Card
         sx={{
             maxWidth: 350,
-            marginTop: 3,
+            margin: "24px auto 0",
             boxShadow: 3,
         }}
         >
