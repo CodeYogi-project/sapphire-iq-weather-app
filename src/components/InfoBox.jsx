@@ -40,6 +40,15 @@ function getWeatherIcon(condition) {
 }
 
 function InfoBox({ weather }) {
+    
+    const temperature = weather.main.temp;
+    const temperatureColor = 
+    temperature > 30
+    ? "#D32F2F"
+    : temperature < 10
+    ? "#1976D2"
+    : "inherit";
+
     return (
         <Card
         sx={{
@@ -58,7 +67,10 @@ function InfoBox({ weather }) {
                 </div>
 
                 <Typography>
-                    Temperature: {Number(weather.main.temp.toFixed(1))} °C
+                    Temperature:{" "}
+                    <span style={{ color: temperatureColor }}>
+                        {Number(temperature.toFixed(1))} °C
+                    </span>
                 </Typography>
 
                 <Typography>
