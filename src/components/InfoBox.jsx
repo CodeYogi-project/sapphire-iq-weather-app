@@ -2,6 +2,43 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 
+import WbSunnyIcon from "@mui/icons-material/WbSunny";
+import CloudIcon from "@mui/icons-material/Cloud";
+import WaterDropIcon from "@mui/icons-material/WaterDrop";
+import ThunderstormIcon from "@mui/icons-material/Thunderstorm";
+import GrainIcon from "@mui/icons-material/Grain";
+import AcUnitIcon from "@mui/icons-material/AcUnit";
+
+function getWeatherIcon(condition) {
+    switch (condition) {
+        case "Clear":
+            return <WbSunnyIcon sx={{ fontSize: 50, color: "#FFB300" }} />;
+        
+        case "Clouds":
+            return <CloudIcon sx={{ fontSize: 50, color: "#78909C" }} />;
+
+        case "Rain":
+        case "Drizzle":
+            return <WaterDropIcon sx={{ fontSize: 50, color: "#4FC3F7" }} />;
+        
+        case "Thunderstorm":
+            return <ThunderstormIcon sx={{ fontSize: 50, color: "#7E57C2" }} />;
+
+        case "Mist":
+        case "Fog":
+        case "Haze":6
+        case "Smoke":
+        case "Dust":
+            return <GrainIcon sx={{ fontSize: 50, color: "#90A4AE" }} />;
+        
+        case "Snow":
+            return <AcUnitIcon sx={{ fontSize: 50, color: "#29B6F6" }} />;
+        
+        default:
+            return <CloudIcon sx={{ fontSize: 50, color: "#78909C" }} />;
+    }
+}
+
 function InfoBox({ weather }) {
     return (
         <Card
@@ -15,6 +52,10 @@ function InfoBox({ weather }) {
                 <Typography variant="h5" gutterBottom>
                     {weather.name}
                 </Typography>
+
+                <div style={{ marginBottom: "16px" }}>
+                    {getWeatherIcon(weather.weather[0].main)}
+                </div>
 
                 <Typography>
                     Temperature: {Number(weather.main.temp.toFixed(1))} °C
