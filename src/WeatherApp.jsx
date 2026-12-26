@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SearchBox from "./components/SearchBox";
 import InfoBox from "./components/InfoBox";
+import Alert from "@mui/material/Alert";
 
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
@@ -44,7 +45,18 @@ function WeatherApp() {
 
             {loading && <p>Loading weather...</p>}
 
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && (
+                <Alert
+                severity="error"
+                sx={{
+                    maxWidth: 500,
+                    margin: "20px auto",
+                    borderRadius: "12px",
+                }}
+                >
+                    {error}
+                </Alert>
+            )}
 
             {weather && <InfoBox weather={weather} />}
         </div>
