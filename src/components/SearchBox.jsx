@@ -10,7 +10,7 @@ function SearchBox({onSearch}) {
 
         const cityName = city.trim();
 
-        if (!cityName) {
+        if (cityName.length < 2) {
             return;
         }
 
@@ -25,6 +25,11 @@ function SearchBox({onSearch}) {
             value={city}
             onChange={(event) => setCity(event.target.value)}
             required
+            helperText={
+                city.length > 0 && city.trim().length < 2
+                ? "Please Enter At Least 2 Characters"
+                : ""
+            }
             />
 
             <br />
