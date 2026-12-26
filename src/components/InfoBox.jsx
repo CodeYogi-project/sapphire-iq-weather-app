@@ -13,49 +13,58 @@ function getWeatherIcon(condition) {
     switch (condition) {
         case "Clear":
             return <WbSunnyIcon sx={{ fontSize: 50, color: "#FFB300" }} />;
-        
+
         case "Clouds":
             return <CloudIcon sx={{ fontSize: 50, color: "#78909C" }} />;
 
         case "Rain":
         case "Drizzle":
             return <WaterDropIcon sx={{ fontSize: 50, color: "#4FC3F7" }} />;
-        
+
         case "Thunderstorm":
             return <ThunderstormIcon sx={{ fontSize: 50, color: "#7E57C2" }} />;
 
         case "Mist":
         case "Fog":
-        case "Haze":6
+        case "Haze": 6
         case "Smoke":
         case "Dust":
             return <GrainIcon sx={{ fontSize: 50, color: "#90A4AE" }} />;
-        
+
         case "Snow":
             return <AcUnitIcon sx={{ fontSize: 50, color: "#29B6F6" }} />;
-        
+
         default:
             return <CloudIcon sx={{ fontSize: 50, color: "#78909C" }} />;
     }
 }
 
 function InfoBox({ weather }) {
-    
+
     const temperature = weather.main.temp;
-    const temperatureColor = 
-    temperature > 30
-    ? "#D32F2F"
-    : temperature < 10
-    ? "#1976D2"
-    : "inherit";
+    const temperatureColor =
+        temperature > 30
+            ? "#D32F2F"
+            : temperature < 10
+                ? "#1976D2"
+                : "inherit";
 
     return (
         <Card
-        sx={{
-            maxWidth: 350,
-            margin: "24px auto 0",
-            boxShadow: 3,
-        }}
+            sx={{
+                maxWidth: 350,
+                margin: "24px auto 0",
+                
+                backgroundColor: "rgba(255, 255, 255, 0.35)",
+
+                backdropFilter: "blur(15px)",
+                WebkitBackdropFilter: "blur(15px)",
+
+                border: "1px solid rgba(255, 255, 255, 0.4)",
+                borderRadius: "20px",
+
+                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+            }}
         >
             <CardContent>
                 <Typography variant="h5" gutterBottom>
