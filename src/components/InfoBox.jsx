@@ -71,6 +71,10 @@ function InfoBox({ weather }) {
                     {weather.name}
                 </Typography>
 
+                <Typography variant="subtitle1">
+                    Country: {weather.sys.country}
+                </Typography>
+
                 <div style={{ marginBottom: "16px" }}>
                     {getWeatherIcon(weather.weather[0].main)}
                 </div>
@@ -80,6 +84,14 @@ function InfoBox({ weather }) {
                     <span style={{ color: temperatureColor }}>
                         {Number(temperature.toFixed(1))} °C
                     </span>
+                </Typography>
+
+                <Typography>
+                    Min. Temperature: {Number(weather.main.temp_min.toFixed(1))} °C
+                </Typography>
+
+                <Typography>
+                    Max. Temperature: {Number(weather.main.temp_max.toFixed(1))} °C
                 </Typography>
 
                 <Typography>

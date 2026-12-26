@@ -28,6 +28,7 @@ function WeatherApp() {
 
             setWeather(data);
         } catch (err) {
+            console.error("Weather API Request Failed:", err);
             setError(err.message);
         } finally {
             setLoading(false);
