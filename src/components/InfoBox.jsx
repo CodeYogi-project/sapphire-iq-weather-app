@@ -9,6 +9,7 @@ import WaterDropIcon from "@mui/icons-material/WaterDrop";
 import ThunderstormIcon from "@mui/icons-material/Thunderstorm";
 import GrainIcon from "@mui/icons-material/Grain";
 import AcUnitIcon from "@mui/icons-material/AcUnit";
+import SevereColdIcon from "@mui/icons-material/SevereCold";
 
 function getWeatherIcon(condition) {
     switch (condition) {
@@ -77,7 +78,7 @@ function InfoBox({ weather }) {
                 </Typography>
 
                 <CardMedia
-                cmponent="div"
+                component="div"
                 sx={{
                     display: "flex",
                     justifyContent: "center",
@@ -85,7 +86,10 @@ function InfoBox({ weather }) {
                     marginBottom: "16px",
                 }}
                 >
-                    {getWeatherIcon(weather.weather[0].main)}
+                {weather.main.temp <= 0
+                    ? <SevereColdIcon sx={{ fontSize: 50, color: "#0288D1" }} />
+                    : getWeatherIcon(weather.weather[0].main)
+                }
                 </CardMedia>
 
                 <Typography>

@@ -24,6 +24,15 @@ function WeatherApp() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [lastUpdated, setLastUpdated] = useState(null);
+    const isWinter = weather !== null && weather.main.temp <= 0;
+
+    useEffect(() => {
+        document.body.classList.toggle("winter-mode", isWinter);
+
+        return () => {
+            document.body.classList.remove("winter-mode");
+        };
+    }, [isWinter]);
 
     async function handleCitySearch(city) {
         setLoading(true);

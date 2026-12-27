@@ -14,3 +14,7 @@ body {
 
   min-height: 100vh;
 }
+
+body.winter-mode {
+  background-image: url("/weather-background-winter-mode.png");
+}
