@@ -38,7 +38,20 @@
 }
 
 .last-updated {
-    margin-top: 15px;
+    display: table;
+    max-width: 100%;
+    margin: 15px auto 20px;
+    padding: 10px 16px;
+
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    
     font-size: 14px;
     font-weight: 500;
     color: #263238;
