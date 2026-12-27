@@ -1,6 +1,7 @@
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
+import CardMedia from "@mui/material/CardMedia";
 
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import CloudIcon from "@mui/icons-material/Cloud";
@@ -75,9 +76,17 @@ function InfoBox({ weather }) {
                     Country: {weather.sys.country}
                 </Typography>
 
-                <div style={{ marginBottom: "16px" }}>
+                <CardMedia
+                cmponent="div"
+                sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginBottom: "16px",
+                }}
+                >
                     {getWeatherIcon(weather.weather[0].main)}
-                </div>
+                </CardMedia>
 
                 <Typography>
                     Temperature:{" "}
