@@ -26,7 +26,7 @@ function getWeatherIcon(condition) {
 
         case "Mist":
         case "Fog":
-        case "Haze": 6
+        case "Haze":
         case "Smoke":
         case "Dust":
             return <GrainIcon sx={{ fontSize: 50, color: "#90A4AE" }} />;

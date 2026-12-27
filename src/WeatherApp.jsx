@@ -1,14 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SearchBox from "./components/SearchBox";
 import InfoBox from "./components/InfoBox";
 import Alert from "@mui/material/Alert";
 
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
+async function fetchWeather(city) {
+    const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Unable to Fetch Weather");
+    }
+
+    return data;
+}
+
 function WeatherApp() {
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [lastUpdated, setLastUpdated] = useState(null);
 
     async function handleCitySearch(city) {
         setLoading(true);
@@ -16,17 +31,10 @@ function WeatherApp() {
         setWeather(null);
 
         try {
-            const response = await fetch(
-                `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Unable to fetch weather");
-            }
+            const data = await fetchWeather(city);
 
             setWeather(data);
+            setLastUpdated(new Date());
         } catch (err) {
             console.error("Weather API Request Failed:", err);
             setError(err.message);
@@ -34,6 +42,32 @@ function WeatherApp() {
             setLoading(false);
         }
     }
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function loadDefaultCity() {
+            try {
+                const data = await fetchWeather("Delhi");
+
+                if (!cancelled) {
+                    setWeather(data);
+                    setLastUpdated(new Date());
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    console.error("Weather API Request Failed:", err);
+                    setError(err.message);
+                }
+            }
+        }
+
+        loadDefaultCity();
+
+        return () => {
+            cancelled = true;
+        }
+    }, []);
 
     return (
         <div className="weather-container">
@@ -60,6 +94,11 @@ function WeatherApp() {
             )}
 
             {weather && <InfoBox weather={weather} />}
+            {lastUpdated && weather && (
+                <p className="last-updated">
+                    Last Updated: {lastUpdated.toLocaleString()}
+                </p>
+            )}
         </div>
     );
 }

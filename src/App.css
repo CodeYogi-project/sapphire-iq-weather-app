@@ -36,3 +36,11 @@
 
     text-align: center;
 }
+
+.last-updated {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #263238;
+    text-align: center;
+}
