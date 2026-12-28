@@ -41,7 +41,15 @@ function getWeatherIcon(condition) {
     }
 }
 
-function InfoBox({ weather }) {
+function convertTemperature(celsius, isFahrenheit) {
+    const temperature = isFahrenheit
+    ? (celsius * 9 / 5) + 32
+    : celsius;
+
+    return Number(temperature.toFixed(1));
+}
+
+function InfoBox({ weather, isFahrenheit }) {
 
     const temperature = weather.main.temp;
     const temperatureColor =
@@ -95,16 +103,16 @@ function InfoBox({ weather }) {
                 <Typography>
                     Temperature:{" "}
                     <span style={{ color: temperatureColor }}>
-                        {Number(temperature.toFixed(1))} °C
+                        {convertTemperature(temperature, isFahrenheit)} °{isFahrenheit ? "F" : "C"}
                     </span>
                 </Typography>
 
                 <Typography>
-                    Min. Temperature: {Number(weather.main.temp_min.toFixed(1))} °C
+                    Min. Temperature: {convertTemperature(weather.main.temp_min, isFahrenheit)} °{isFahrenheit ? "F" : "C"}
                 </Typography>
 
                 <Typography>
-                    Max. Temperature: {Number(weather.main.temp_max.toFixed(1))} °C
+                    Max. Temperature: {convertTemperature(weather.main.temp_max, isFahrenheit)} °{isFahrenheit ? "F" : "C"}
                 </Typography>
 
                 <Typography>
