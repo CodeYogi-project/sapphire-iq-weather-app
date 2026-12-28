@@ -84,7 +84,7 @@ function WeatherApp() {
     return (
         <div className="weather-container">
             <div className="glass-search-panel">
-                <h1>Weather Application</h1>
+                <h1>WeatherDekho</h1>
                 <p>Welcome to my Sapphire IQ Weather App!</p>
 
                 <SearchBox onSearch={handleCitySearch} />
